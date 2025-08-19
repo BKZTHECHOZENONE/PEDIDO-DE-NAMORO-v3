@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terminal do Amor ❤</title>
+  <style>
+    body {
+      background: pink;
+      color: #4b0a29;
+      font-family: monospace;
+      margin: 0;
+      padding: 20px;
+      overflow: hidden;
+    }
+    #term {
+      background: rgba(255, 192, 203, 0.85);
+      padding: 20px;
+      border-radius: 8px;
+      min-height: 300px;
+      position: relative;
+      z-index: 2;
+    }
+    .line { margin: 6px 0; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #ffe6f0;
+      border: 1px solid #cc5c8a;
+      color: #4b0a29;
+      position: relative;
+      z-index: 2;
+    }
+    button {
+      padding: 6px 12px;
+      margin-top: 10px;
+      background: #cc5c8a;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    .cat {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall {
+      0% { top: -100px; opacity: 1; }
+      100% { top: 100%; opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+  <div id="term"></div>
+  <input id="cmd" placeholder="Digite seu comando e pressione Enter">
+
+  <script>
+    const term = document.getElementById('term');
+    const input = document.getElementById('cmd');
+    const nome = 'Sara';
+    const pergunta = `eu preciso te dizer uma coisa que já faz tempo que eu sinto aqui dentro. 
+Cada momento ao seu lado me faz perceber o quanto você é especial pra mim. 
+Você me traz paz, alegria e um tipo de felicidade que eu nunca tinha sentido antes. 
+Eu percebi que não quero só estar com você de vez em quando… eu quero estar com você de verdade, todos os dias, cuidando de você, 
+fazendo parte da sua vida e deixando você fazer parte da minha.
+
+Então, hoje eu quero abrir meu coração: eu gosto muito de você, mais do que palavras conseguem explicar. 
+E eu queria saber se você aceita transformar tudo isso que a gente já vive em algo ainda mais bonito… 
+você aceita namorar comigo? ❤️`;
+
+    let stage = 0;
+
+    function line(txt){
+      const div = document.createElement('div');
+      div.className = 'line';
+      term.appendChild(div);
+      let i = 0;
+      function type(){
+        if(i < txt.length){
+          div.textContent += txt.charAt(i);
+          i++;
+          setTimeout(type, 40);
+        }
+      }
+      type();
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function createCat(){
+      const cat = document.createElement('img');
+      cat.src = 'gato-apaixonado.gif';
+      cat.className = 'cat';
+      cat.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+      cat.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(cat);
+      setTimeout(()=>{cat.remove()},10000);
+    }
+
+    function start(){
+      stage = 1;
+      line('Bem-vindo, ' + nome + '!');
+      line('Primeiro desafio: resolva o enigma: Qual é o número que, se você somar com ele mesmo e depois adicionar 2, resulta em 10?');
+    }
+
+    start();
+
+    // Gatinhos caindo infinitamente no fundo
+    setInterval(createCat, 1200);
+
+    input.addEventListener('keypress', e => {
+      if(e.key === 'Enter'){
+        const cmd = input.value.trim().toLowerCase();
+        input.value = '';
+
+        if(stage === 1){
+          if(cmd === '4'){
+            stage = 2;
+            line('Excelente! Segundo desafio: digite a palavra que completa a frase: "Meu coração bate por _".');
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 2){
+          if(cmd === 'você'){
+            stage = 3;
+            line('Parabéns! Último passo: digite "sim" para aceitar o meu pedido especial.');
+          } else {
+            line('Resposta incorreta. Tente novamente.');
+          }
+        } else if(stage === 3){
+          if(cmd === 'sim'){
+            stage = 4;
+            line(pergunta + ' <button onclick="alert(\'Sim!❤\')">Sim ❤</button>');
+          } else {
+            line('Digite "sim" se deseja continuar.');
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
